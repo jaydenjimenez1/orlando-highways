@@ -40,7 +40,7 @@ function home() {
   const all = ramps().filter(([, r]) => !r.reported), bad = all.filter(([, r]) => r.flags.length), by = k => all.filter(([, r]) => r.flags.includes(k)).length;
   const props = ramps().filter(([, r]) => done(r));
   $('#panel').innerHTML = `<p class="lead">Where do Orlando's highways break down, and what would fix them?</p>
-    <p>This study maps ${exits.length} exits across eight highways, checks every off-ramp against public traffic and road data, and proposes a fix for each problem.</p>
+    <p>This study maps ${exits.length} exits across eight highways, checks every off-ramp against public traffic and road data, and proposes fixes for the worst of them.</p>
     <div class="stats"><div><b>${all.length}</b><span>off-ramps checked</span></div><div><b>${bad.length}</b><span>with a problem</span></div><div><b>${props.length}</b><span>decided so far</span></div></div>
     <h3>The ten worst</h3><p class="small">Ranked by how far each misses its check and how many vehicles pass each day.</p>
     <ol class="top10">${top10.map(t => { const [e, r] = all.find(([, x]) => x.id === t.ramp); return `<li><button data-top="${r.id}"><i class="dot ${done(r) ? 'done' : 'flag'}"></i><span><b>${esc(routeLabel(e.route))} exit ${esc(rampName(r))}</b>${esc(t.why)}</span></button></li>`; }).join('')}</ol>
