@@ -305,7 +305,11 @@ for j, b, r in J:
             up, gap = [n], None
             for m, d, i in follow(n, r, in_, 1500):
                 up.append(m)
-                if gap is None and any(ways[i2]['link'] for _, i2 in in_[m]) and real_onramp(m, r): gap = d
+                if gap is None and any(ways[i2]['link'] for _, i2 in in_[m]) and real_onramp(m, r):
+                    gap = d
+                    # does the highway already gain a lane where that on-ramp joins (an auxiliary lane)?
+                    before = [lanes(ways[i2]['tags']) for _, i2 in in_[m] if not ways[i2]['link'] and ways[i2]['route'] == r]
+                    if before and lanes(ways[i]['tags']) > max(before): e['auxNow'] = True
             if gap: e['gap'] = round(gap * FT)
             dn = [m for m, d, i in follow(n, r, out_, 500)]
             f3 = lambda k: [round(P[k][0], 1), round(P[k][1], 1), round(z[k], 1)]
