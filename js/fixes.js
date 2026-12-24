@@ -6,7 +6,7 @@ const speedFor = r => SPEEDS.reduce((v, [s, m]) => r >= m ? s : v, 10);
 const n = v => v.toLocaleString('en-US');
 
 export const FLAGS = {
-  weave:   { name: 'Short weave', fact: r => `The last on-ramp joins only ${n(r.gap)} ft before this exit. Design guidance calls for about 1,600 ft or more.`, ask: `How would you separate the traffic getting on from the traffic getting off?` },
+  weave:   { name: 'Short weave', fact: r => `The last on-ramp joins only ${n(r.gap)} ft before this exit. Design guidance calls for about 1,600 ft or more.${r.auxNow ? ' An extra lane already links the two.' : ''}`, ask: `How would you separate the traffic getting on from the traffic getting off?` },
   curve:   { name: 'Tight curve', fact: r => `The tightest curve on this ramp measures about ${n(r.radius)} ft in radius, which suits roughly ${r.speed} mph.`, ask: `How would you get drivers from highway speed through it safely?` },
   maincap: { name: 'Highway near capacity', fact: r => `In the peak hour the highway here runs at about ${pct(r.mvc)} of its estimated capacity.`, ask: `How would you relieve it?` },
   rampcap: { name: 'Ramp near capacity', fact: r => `This ramp runs at about ${pct(r.vc)} of its estimated peak capacity, so queues can reach back onto the highway.`, ask: `How would you add room?` },
@@ -46,7 +46,7 @@ export function optionsFor(r) {
   list.sort((a, b) => score(b, r) - score(a, r));
   return [...list, 'keep'];
 }
-const usable = (k, r) => (['aux', 'braid', 'cd', 'lane', 'extend'].includes(k) ? !!r.up && r.up.length > 1 : true);
+const usable = (k, r) => !(k === 'aux' && r.auxNow) && (['aux', 'braid', 'cd', 'lane', 'extend'].includes(k) ? !!r.up && r.up.length > 1 : true);
 const score = (k, r) => FIXES[k].for.filter(f => r.flags.includes(f)).length;
 
 // ---------- geometry helpers (metres, [x, y, z])
