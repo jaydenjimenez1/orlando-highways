@@ -4,6 +4,46 @@
   "417-14-r": {
    "fix": "dualleft",
    "why": "The on-ramp already has two lanes, but only one left-turn lane feeds it. Adding the second lane uses capacity that is already there. It brings the signal from about 100% of its limit to about 79% at peak, without a new ramp or bridge.\n\nStill to check: whether the extra lane fits under the SR 417 bridge beside the sidewalk, and an actual turning count. If traffic grows 20%, the signal reaches about 95%, so widening Landstar or a loop ramp may be needed later."
+  },
+  "408-12-a": {
+   "fix": "braid",
+   "why": "The on-ramp joins only 483 ft before this exit, on a stretch that carries about 196,500 vehicles a day. An extra lane already links the two, and drivers still have to cross paths in that short distance. A bridge separates the two streams, so nobody has to weave.\n\nThe trade-off is cost and space. A service road and a cemetery sit right beside the highway, so the bridge would have to fit over or within the existing roads. Still to check: right of way, clearance and ramp grades."
+  },
+  "408-11-a": {
+   "fix": "meter",
+   "why": "An extra lane already links this on-ramp and exit, and walls and a street sit beside the highway. Only about 2,700 vehicles a day use the exit, so a second bridge is hard to justify. A ramp signal spaces out entering cars so they are easier to merge around.\n\nStill to check: whether the on-ramp has room for the queue."
+  },
+  "408-12-b": {
+   "fix": "meter",
+   "why": "This whole weave sits on a bridge over a lake, and an extra lane is already there. Widening or a new ramp bridge would mean building over water. A ramp signal is the practical first step.\n\nStill to check: queue space on the on-ramp, and how it fits with the westbound lane CFX is designing next to it."
+  },
+  "TPK-244-a": {
+   "fix": "lane",
+   "why": "Two lanes run at an estimated 117% of capacity at peak. A third lane brings that to about 78%. It also matches the direction of the Turnpike's own widening just south of here.\n\nThis does not fix the exit ramp, which stays at about 87%. A second ramp lane would be the next step."
+  },
+  "I-4-64-a": {
+   "fix": "cd",
+   "why": "Two lanes from SR 417 join I-4 just 676 ft before a two-lane exit, so an extra lane alone may not be enough. A separate parallel road lets US 192 traffic and SR 417 traffic sort themselves out away from I-4. There is more open land here than downtown.\n\nStill to check: drainage, land, and how it fits with FDOT's planned I-4 rebuild."
+  },
+  "408-11-c": {
+   "fix": "meter",
+   "why": "An extra lane already links the on-ramp and exit, with streets close on both sides. About 3,400 vehicles a day use the exit. A ramp signal is a low-cost step that could work together with the signal proposed eastbound.\n\nStill to check: queue space, and CFX's planned extra westbound lane."
+  },
+  "I-4-82-a": {
+   "fix": "meter",
+   "why": "I-4 here is packed between downtown streets and bridges, and an extra lane already links the on-ramp and exit. A new bridge would be very hard to fit. A ramp signal spaces out entering cars without rebuilding anything.\n\nStill to check: queue space on downtown streets."
+  },
+  "I-4-62-a": {
+   "fix": "lane",
+   "why": "I-4 runs at an estimated 114% of capacity here at peak. One more lane brings it to about 91%, which is much better but still tight. That shows why one lane is not a full answer, and why FDOT plans two express lanes each way.\n\nStill to check: the lane count and traffic split, since this area is being rebuilt."
+  },
+  "408-10-a": {
+   "fix": "warn",
+   "why": "The loop's tightest curve suits only about 25 mph. A smoother curve between the same two ends still suits less than 35 mph, so rebuilding it gains little. High-friction pavement and speed-activated signs target the real risk: drivers arriving too fast.\n\nThe 1,304 ft merge before it stays as it is. CFX is already realigning ramps nearby."
+  },
+  "408-9-b": {
+   "fix": "keep",
+   "why": "The merge is short, but the numbers do not support a big project. Only about 2,400 vehicles a day use this exit, and the highway runs at about 48% of capacity at peak. CFX is already rebuilding ramps nearby through about early 2029.\n\nI would measure it again when that work is finished."
   }
  }
 }

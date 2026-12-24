@@ -1,11 +1,126 @@
 [
- {"route":"I-4","exits":[74],"text":"FDOT is rebuilding this interchange. A new loop ramp to Turkey Lake Road opened May 2, 2026, and completion is expected in 2027.","src":"FDOT, I-4 Beyond the Ultimate","url":"https://i4beyond.com/emailblasts/2026-05/"},
- {"route":"I-4","exits":[72],"text":"FDOT finished widening the westbound exit ramp to eastbound SR 528 from one lane to two in spring 2026. About 92,000 vehicles use the interchange daily.","src":"FDOT, I-4 Beyond the Ultimate","url":"https://i4beyond.com/emailblasts/2026-05/"},
- {"route":"I-4","exits":[70],"text":"Converted to a diverging diamond in July 2025, with three new ramps. Completed September 2025.","src":"FDOT, I-4 Beyond the Ultimate","url":"https://i4beyond.com/"},
- {"route":"I-4","exits":[68],"text":"Under partial reconstruction since 2023. A new loop ramp from northbound SR 535 to westbound I-4 removes a left turn across traffic. Completion expected in 2027, so mapped geometry here may be temporary.","src":"FDOT, I-4 Beyond the Ultimate","url":"https://i4beyond.com/"},
- {"route":"408","exits":[8,9,10],"text":"CFX is rebuilding the Tampa Avenue interchange, realigning nearby ramps and adding an eastbound lane between Orange Blossom Trail and I-4. Work began in early 2026, with completion estimated for early 2029.","src":"CFX, SR 408 Improvement Projects","url":"https://www.cfxway.com/for-travelers/projects/state-road-408-tampa-avenue-interchange/"},
- {"route":"417","exits":[6,10,11,12,14,17,19,22,23,24,26],"text":"CFX finished widening SR 417 from four to six lanes between International Drive and SR 528 in October 2025. Lane counts in the map data may predate parts of that work.","src":"CFX, SR 417 projects","url":"https://www.cfxway.com/for-travelers/projects/417/"},
- {"route":"417","exits":[33,34,37],"text":"CFX is proposing to widen about five miles of SR 417 from SR 408 to the Orange/Seminole county line.","src":"CFX, SR 417 projects","url":"https://www.cfxway.com/for-travelers/projects/417/"},
- {"route":"TPK","exits":[259],"text":"Florida's Turnpike Enterprise is studying a widening from eight to ten lanes between mileposts 257 and 263, plus changes to the I-4 interchange. The study is due to finish in summer 2027.","src":"WFTV, November 18, 2026","url":"https://www.wftv.com/news/local/floridas-turnpike-studies-expansion-ten-lanes-near-i-4-interchange/SV5HM7EQL5G3ZJDIYDHMPJJMIQ/"},
- {"route":"TPK","exits":[255],"text":"A new $114.6 million Turnpike interchange at Sand Lake Road is under construction nearby, expected to finish by late 2027.","src":"FOX 35 Orlando","url":"https://www.fox35orlando.com/news/new-interchange-connecting-sand-lake-road-florida-turnpike-slated-2027"}
+ {
+  "route": "I-4",
+  "exits": [
+   74
+  ],
+  "text": "FDOT is rebuilding this interchange. A new loop ramp to Turkey Lake Road opened May 2, 2026, and completion is expected in 2027.",
+  "src": "FDOT, I-4 Beyond the Ultimate",
+  "url": "https://i4beyond.com/emailblasts/2026-05/"
+ },
+ {
+  "route": "I-4",
+  "exits": [
+   72
+  ],
+  "text": "FDOT finished widening the westbound exit ramp to eastbound SR 528 from one lane to two in spring 2026. About 92,000 vehicles use the interchange daily.",
+  "src": "FDOT, I-4 Beyond the Ultimate",
+  "url": "https://i4beyond.com/emailblasts/2026-05/"
+ },
+ {
+  "route": "I-4",
+  "exits": [
+   70
+  ],
+  "text": "Converted to a diverging diamond in July 2025, with three new ramps. Completed September 2025.",
+  "src": "FDOT, I-4 Beyond the Ultimate",
+  "url": "https://i4beyond.com/"
+ },
+ {
+  "route": "I-4",
+  "exits": [
+   68
+  ],
+  "text": "Under partial reconstruction since 2023. A new loop ramp from northbound SR 535 to westbound I-4 removes a left turn across traffic. Completion expected in 2027, so mapped geometry here may be temporary.",
+  "src": "FDOT, I-4 Beyond the Ultimate",
+  "url": "https://i4beyond.com/"
+ },
+ {
+  "route": "408",
+  "exits": [
+   8,
+   9,
+   10
+  ],
+  "text": "CFX is rebuilding the Tampa Avenue interchange, realigning nearby ramps and adding an eastbound lane between Orange Blossom Trail and I-4. Work began in early 2026, with completion estimated for early 2029.",
+  "src": "CFX, SR 408 Improvement Projects",
+  "url": "https://www.cfxway.com/for-travelers/projects/state-road-408-tampa-avenue-interchange/"
+ },
+ {
+  "route": "417",
+  "exits": [
+   6,
+   10,
+   11,
+   12,
+   14,
+   17,
+   19,
+   22,
+   23,
+   24,
+   26
+  ],
+  "text": "CFX finished widening SR 417 from four to six lanes between International Drive and SR 528 in October 2025. Lane counts in the map data may predate parts of that work.",
+  "src": "CFX, SR 417 projects",
+  "url": "https://www.cfxway.com/for-travelers/projects/417/"
+ },
+ {
+  "route": "417",
+  "exits": [
+   33,
+   34,
+   37
+  ],
+  "text": "CFX is proposing to widen about five miles of SR 417 from SR 408 to the Orange/Seminole county line.",
+  "src": "CFX, SR 417 projects",
+  "url": "https://www.cfxway.com/for-travelers/projects/417/"
+ },
+ {
+  "route": "TPK",
+  "exits": [
+   259
+  ],
+  "text": "Florida's Turnpike Enterprise is studying a widening from eight to ten lanes between mileposts 257 and 263, plus changes to the I-4 interchange. The study is due to finish in summer 2027.",
+  "src": "WFTV, November 18, 2026",
+  "url": "https://www.wftv.com/news/local/floridas-turnpike-studies-expansion-ten-lanes-near-i-4-interchange/SV5HM7EQL5G3ZJDIYDHMPJJMIQ/"
+ },
+ {
+  "route": "TPK",
+  "exits": [
+   255
+  ],
+  "text": "A new $114.6 million Turnpike interchange at Sand Lake Road is under construction nearby, expected to finish by late 2027.",
+  "src": "FOX 35 Orlando",
+  "url": "https://www.fox35orlando.com/news/new-interchange-connecting-sand-lake-road-florida-turnpike-slated-2027"
+ },
+ {
+  "route": "408",
+  "exits": [
+   11,
+   12
+  ],
+  "text": "CFX is designing an additional westbound lane from I-4 to Bumby Avenue, with design expected to finish in late 2026.",
+  "src": "CFX, SR 408 Westbound Capacity Improvements",
+  "url": "https://www.cfxway.com/for-travelers/projects/state-road-408-westbound-capacity-improvements-i-4-to-goldenrod-road/"
+ },
+ {
+  "route": "I-4",
+  "exits": [
+   62,
+   64
+  ],
+  "text": "FDOT's Moving I-4 Forward Project 1 covers I-4 from east of World Drive to east of US 192. The final layout is three general-use lanes and two new express lanes each way, with direct ramps between SR 417 and the express lanes.",
+  "src": "FDOT, Moving I-4 Forward",
+  "url": "https://movingi4forward.com/project-1/"
+ },
+ {
+  "route": "TPK",
+  "exits": [
+   244
+  ],
+  "text": "Florida's Turnpike Enterprise is widening the Turnpike just south of here, from Clay Whaley Road to US 192, from two to four lanes each way.",
+  "src": "Florida's Turnpike Enterprise",
+  "url": "https://floridasturnpike.com/turnpike-mainline-sr-91-widening-project-from-clay-whaley-road-to-us-192-w-nolte-road-interchange/"
+ }
 ]
