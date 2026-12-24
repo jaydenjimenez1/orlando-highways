@@ -8,7 +8,7 @@ const KEY = 'orlando-decisions-v1';
 // Decisions are edited on your own machine, or anywhere with ?edit=1. Visitors can only preview.
 const EDIT = new URLSearchParams(location.search).has('edit') || ['localhost', '127.0.0.1'].includes(location.hostname) && !new URLSearchParams(location.search).has('visitor');
 
-let net, exits, routes, projects, dec, map, scene, sel = null, ramp = null, route = null, view = '2d', preview = {};
+let top10, reported, net, exits, routes, projects, dec, map, scene, sel = null, ramp = null, route = null, view = '2d', preview = {};
 const ramps = () => exits.flatMap(e => e.ramps.map(r => [e, r]));
 const chosen = r => preview[r.id] ?? dec.ramps[r.id]?.fix;
 const done = r => !!dec.ramps[r.id]?.fix;
@@ -37,14 +37,16 @@ function rail() {
 
 // -------------------------------------------------------------- right panel
 function home() {
-  const all = ramps(), bad = all.filter(([, r]) => r.flags.length), by = k => all.filter(([, r]) => r.flags.includes(k)).length;
-  const props = all.filter(([, r]) => done(r));
+  const all = ramps().filter(([, r]) => !r.reported), bad = all.filter(([, r]) => r.flags.length), by = k => all.filter(([, r]) => r.flags.includes(k)).length;
+  const props = ramps().filter(([, r]) => done(r));
   $('#panel').innerHTML = `<p class="lead">Where do Orlando's highways break down, and what would fix them?</p>
     <p>This study maps ${exits.length} exits across eight highways, checks every off-ramp against public traffic and road data, and proposes a fix for each problem.</p>
     <div class="stats"><div><b>${all.length}</b><span>off-ramps checked</span></div><div><b>${bad.length}</b><span>with a problem</span></div><div><b>${props.length}</b><span>decided so far</span></div></div>
+    <h3>The ten worst</h3><p class="small">Ranked by how far each misses its check and how many vehicles pass each day.</p>
+    <ol class="top10">${top10.map(t => { const [e, r] = all.find(([, x]) => x.id === t.ramp); return `<li><button data-top="${r.id}"><i class="dot ${done(r) ? 'done' : 'flag'}"></i><span><b>${esc(routeLabel(e.route))} exit ${esc(rampName(r))}</b>${esc(t.why)}</span></button></li>`; }).join('')}</ol>
+    ${reported.length ? `<h3>Found by driving it</h3><ol class="top10 plain">${reported.map(r => `<li><button data-top="${r.id}"><i class="dot ${done(r) ? 'done' : 'flag'}"></i><span><b>${esc(routeLabel(r.exit.replace(/-\d+$/, '')))} exit ${r.exit.split('-').pop()}, ${esc(r.ref)}</b>The signal onto SR 417 southbound runs at about ${pct(r.sig)} of its limit at peak.</span></button></li>`).join('')}</ol>` : ''}
     <h3>What the checks found</h3><table><tbody>${Object.entries(FLAGS).filter(([k]) => by(k)).map(([k, f]) => `<tr><td>${f.name}</td><td>${by(k)} ${by(k) === 1 ? 'ramp' : 'ramps'}</td></tr>`).join('')}</tbody></table>
-    <h3>Start here</h3><p>Pick a yellow diamond on the map, or a highway from the list.</p>
-    <div class="pn"><button class="primary" data-exit="408-10">See I-4 at SR 408</button></div>`;
+`;
 }
 function highway(id) {
   const r = routes.find(x => x.id === id), d = dec.highways[id] || {}, ex = exits.filter(e => e.route === id);
@@ -57,18 +59,22 @@ function highway(id) {
       : d.fix ? `<p class="q">${HIGHWAY_FIXES[d.fix][0]}</p>${d.why ? `<p class="quote">${esc(d.why)}</p>` : ''}` : '') +
     `<div class="pn"><button class="primary" data-exit="${(ex.find(e => status(e) === 'flag') || ex[0]).id}">Go to the ${ex.some(e => status(e) === 'flag') ? 'first problem exit' : 'first exit'}</button></div>`;
 }
-const rampName = r => `${r.ref}${r.dir ? ' ' + { N: 'northbound', S: 'southbound', E: 'eastbound', W: 'westbound' }[r.dir] : r.split ? ' split' : ''}`;
+const rampName = r => r.reported ? r.ref : `${r.ref}${r.dir ? ' ' + { N: 'northbound', S: 'southbound', E: 'eastbound', W: 'westbound' }[r.dir] : r.split ? ' split' : ''}`;
 function facts(r, k) {
   const a = apply(r, k), rows = [], add = (t, x, y, f) => x != null && rows.push([t, f(x), y == null ? 'removed' : f(y), x !== y]);
+  if (r.reported) {
+    add('Signal use at peak', r.sig, a.sig, pct); add('Signal use with 20% more traffic', r.sigGrow, a.sigGrow, pct); add('Left-turn lanes onto 417', r.left_lanes, a.left_lanes, v => v ? String(v) : 'none needed');
+    add('Left turns in the peak hour', r.left_vph, r.left_vph, v => 'about ' + n(v)); add('Vehicles a day on that ramp', r.ramp_day, r.ramp_day, n); add('Vehicles a day on Landstar', r.street_day, r.street_day, n);
+  } else {
   add('Distance from last on-ramp', r.gap, a.gap, v => n(v) + ' ft');
   add('Tightest curve radius', r.radius, a.radius, v => v > 5000 ? 'nearly straight' : n(v) + ' ft');
   if (r.radius <= 1330 || a.speed !== r.speed) add('Speed that curve suits', r.speed, a.speed, v => v >= 60 ? '60+ mph' : v + ' mph');
   add('Ramp length', r.len, a.len, v => v >= 5800 ? 'over 1 mile' : n(v) + ' ft');
   add('Vehicles a day on the ramp', r.aadt, r.aadt, n); add('Ramp use at peak', r.vc, a.vc, pct);
-  add('Vehicles a day on the highway', r.maadt, r.maadt, n); add('Highway lanes this way', r.mlanes, a.mlanes, String); add('Highway use at peak', r.mvc, a.mvc, pct);
+  add('Vehicles a day on the highway', r.maadt, r.maadt, n); add('Highway lanes this way', r.mlanes, a.mlanes, String); add('Highway use at peak', r.mvc, a.mvc, pct); }
   const c = k && k !== 'keep';
   return `<table class="facts"><thead><tr><th>Measured</th><th>Today</th>${c ? '<th>With fix</th>' : ''}</tr></thead><tbody>${rows.map(([t, x, y, ch]) => `<tr><td>${t}</td><td>${x}</td>${c ? `<td class="${ch ? 'chg' : ''}">${ch ? y : 'same'}</td>` : ''}</tr>`).join('')}</tbody></table>` +
-    (Math.max(r.mvc || 0, r.vc || 0) > 1 ? '<p class="small">Over 100% often means the traffic count and lane count cover different lanes here. Check this one by eye.</p>' : '') + (a.note ? `<p class="small">${a.note}</p>` : '');
+    (Math.max(r.mvc || 0, r.vc || 0) > 1 ? '<p class="small">Over 100% often means the traffic count and lane count cover different lanes here. Check this one by eye.</p>' : '') + (r.reported ? '<p class="small">Estimated from FDOT daily counts and an April 2024 aerial photo. Turning shares are inferred, so a turning count is needed to confirm this.</p>' : '') + (a.note ? `<p class="small">${a.note}</p>` : '');
 }
 function verdict(r, k) {
   if (!k || !r.flags.length) return '';
@@ -85,7 +91,7 @@ function panel() {
   $('#panel').innerHTML = `<div class="sign"><span class="tab">EXIT ${e.num}</span><h2>${esc(e.name)}</h2><p>from ${esc(routes.find(x => x.id === e.route).name)}</p></div>
     ${p.map(x => `<div class="project"><b>Already happening.</b> ${esc(x.text)} <a href="${x.url}">${esc(x.src)}</a></div>`).join('')}
     <div class="ramps" role="group" aria-label="Off-ramps at this exit">${e.ramps.map(x => `<button data-ramp="${x.id}" aria-pressed="${x === r}"><i class="dot ${done(x) ? 'done' : x.flags.length ? 'flag' : ''}"></i>${esc(rampName(x))}</button>`).join('')}</div>
-    <p class="small" style="margin-top:12px">Ramp to ${esc(r.to)}</p>
+    <p class="small" style="margin-top:12px">${r.reported ? 'Added from local driving experience. The ramp checks alone missed it.' : 'Ramp to ' + esc(r.to)}</p>
     <h3 style="margin-top:12px">${r.flags.length ? r.flags.map(f => FLAGS[f].name).join(', ') : 'No problem found'}</h3>${fact}<p class="q" style="margin-top:12px">${q}</p>
     ${!EDIT && d.fix ? `<p class="quote"><b>Proposed: ${FIXES[d.fix].name}.</b>${d.why ? '\n' + esc(d.why) : ''}</p>` : ''}
     ${showOpts ? `${EDIT ? '' : '<h3>Compare the options</h3>'}<fieldset class="opts" aria-label="Fixes">${optionsFor(r).map(o => `<label class="opt"><input type="radio" name="fix" value="${o}" ${k === o ? 'checked' : ''}><b>${FIXES[o].name}</b><p>${FIXES[o].how}</p><em>Scale: ${FIXES[o].scale.toLowerCase()}</em></label>`).join('')}</fieldset>` : ''}
@@ -137,6 +143,7 @@ function setFix(k) {
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.route) pickRoute(route === d.route && !sel ? null : d.route);
+  else if (d.top) pick(...ramps().find(([, r]) => r.id === d.top));
   else if (d.exit) pick(exits.find(e => e.id === d.exit));
   else if (d.ramp) { ramp = sel.ramps.find(r => r.id === d.ramp); panel(); if (view === '3d') { scene.propose(ramp, chosen(ramp)); scene.view('tilt', ramp); } history.replaceState(null, '', location.search + '#' + ramp.id); }
   else if (d.view) setView(d.view);
@@ -165,8 +172,10 @@ document.addEventListener('input', ev => {
 
 (async () => {
   try {
-    let site, ex; [net, ex, projects, dec, site] = await Promise.all(['network.json', 'exits.json', 'projects.json', 'decisions.json', 'site.json'].map(get));
+    let site, ex; [net, ex, projects, dec, site, top10, reported] = await Promise.all(['network.json', 'exits.json', 'projects.json', 'decisions.json', 'site.json', 'top10.json', 'reported.json'].map(get));
     exits = ex.exits; routes = ex.routes;
+    for (const r of reported) exits.find(e => e.id === r.exit).ramps.push(r);
+    for (const r of routes) r.flagged = exits.filter(e => e.route === r.id && e.ramps.some(x => x.flags.length)).length;
     if (EDIT) { try { const l = JSON.parse(localStorage.getItem(KEY)); if (l) dec = { highways: { ...dec.highways, ...l.highways }, ramps: { ...dec.ramps, ...l.ramps } }; } catch { /* start from the published file */ } }
     if (site.author) $('#byline').innerHTML = 'by ' + (/^https:\/\//.test(site.linkedin) ? `<a href="${esc(site.linkedin)}">${esc(site.author)}</a>` : esc(site.author));
     await Promise.all(['700 12px Overpass', '800 12px Overpass'].map(f => document.fonts.load(f)));

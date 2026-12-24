@@ -102,7 +102,7 @@ export class Scene3D {
     this.mesh(neu.top, C.now, this.over, { emissive: C.now, emissiveIntensity: .25 }); this.mesh(neu.side, 0xb3450a, this.over);
     for (const r of g.ribbons) resample(r.pts, 35).forEach(p => { if (p[2] > 4) this.post(p, p[2], .9); });
     const seen = [...g.ribbons.flatMap(r => r.pts), ...g.posts];
-    if (seen.length) { const lim = k => [Math.min(...seen.map(p => p[k])), Math.max(...seen.map(p => p[k]))], [x, y] = [lim(0), lim(1)]; this.focus = { c: [(x[0] + x[1]) / 2, (y[0] + y[1]) / 2, 0], d: Math.max(300, Math.min(1300, Math.hypot(x[1] - x[0], y[1] - y[0]) * 1.5)) }; }
+    if (seen.length) { const lim = k => [Math.min(...seen.map(p => p[k])), Math.max(...seen.map(p => p[k]))], [x, y] = [lim(0), lim(1)]; this.focus = { c: [(x[0] + x[1]) / 2, (y[0] + y[1]) / 2, 0], d: Math.max(ramp.reported ? 150 : 300, Math.min(1300, Math.hypot(x[1] - x[0], y[1] - y[0]) * 1.5)) }; }
     g.posts.forEach(p => this.post([p[0], p[1], p[2] + 9], 9, .7, p[2]));
   }
   post(p, h, w) { const [x, y, z] = this.loc(p), m = new THREE.Mesh(new THREE.BoxGeometry(w * 1.6, h, w * 1.6), new THREE.MeshLambertMaterial({ color: C.now })); m.position.set(x, y - h / 2 - .4, z); this.over.add(m); }

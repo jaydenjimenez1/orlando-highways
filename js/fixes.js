@@ -13,6 +13,7 @@ export const FLAGS = {
   left:    { name: 'Left-hand exit', fact: () => 'This ramp leaves from the left, where drivers expect the fast lane.', ask: 'How would you correct that?' },
   short:   { name: 'Short ramp', fact: r => `The ramp is only ${n(r.len)} ft long, which leaves little room to slow down and queue.`, ask: `How would you add length?` },
 };
+FLAGS.street = { name: 'Signal at its limit', fact: r => `Everyone turning left onto SR 417 southbound shares one lane: about ${n(r.left_vph)} cars in the peak hour. The signal runs at about ${pct(r.sig)} of what it can handle.`, ask: 'How would you get more cars through this signal?' };
 export const pct = v => Math.round(v * 100) + '%';
 
 export const FIXES = {
@@ -25,6 +26,8 @@ export const FIXES = {
   extend: { name: 'Lengthen the exit lane', for: ['curve', 'short', 'rampcap'], scale: 'Pavement', how: 'Starts the exit lane about 800 ft sooner, so slowing and queueing happen off the through lanes.' },
   widen:  { name: 'Widen the ramp by one lane', for: ['rampcap'], scale: 'Pavement', how: 'A second (or third) ramp lane, carried all the way to the end of the ramp.' },
   lane:   { name: 'Add a highway lane', for: ['maincap'], scale: 'Pavement and bridges', how: 'One more through lane in this direction, before and after the exit.' },
+  dualleft: { name: 'Add a second left-turn lane', for: ['street'], scale: 'Pavement and signal changes', how: 'Two lanes turn left together. The ramp they enter already has two lanes, so only Landstar needs widening, by one lane under the bridge.' },
+  loop:   { name: 'Build a loop ramp', for: ['street'], scale: 'New roadway', how: 'Drivers turn right onto a loop, so the left turn disappears. It works best, but the space beside the highway is only about 150 ft deep, so the exit ramp would have to move.' },
   keep:   { name: 'Leave it as it is', for: [], scale: 'None', how: 'The ramp works well enough. Spend the money elsewhere.' },
 };
 export const HIGHWAY_FIXES = {
@@ -37,6 +40,7 @@ export const HIGHWAY_FIXES = {
 };
 
 export function optionsFor(r) {
+  if (r.reported) return ['dualleft', 'loop', 'keep'];
   const hit = Object.keys(FIXES).filter(k => k !== 'keep' && FIXES[k].for.some(f => r.flags.includes(f)) && usable(k, r));
   const list = hit.length ? hit : ['extend', 'widen', 'ease'].filter(k => usable(k, r));
   list.sort((a, b) => score(b, r) - score(a, r));
@@ -100,6 +104,7 @@ const eased = r => cache.get(r.id) || (cache.set(r.id, hermite(r.path)), cache.g
 export function apply(r, k) {
   const o = { ...r, managed: [], fixed: [], note: '' };
   if (!k || k === 'keep') return o;
+  if (r.reported) return Object.assign(o, r.fixes[k]);
   if (k === 'aux')   { o.mlanes = r.mlanes + 1; o.managed.push('weave'); }
   if (k === 'lane')  { o.mlanes = r.mlanes + 1; }
   if (k === 'braid') { o.gap = null; }
@@ -121,7 +126,7 @@ export function apply(r, k) {
 export function outcome(r, k) { // flag -> open | managed | fixed
   const a = apply(r, k), still = {
     weave: a.gap != null && a.gap < MIN_GAP, curve: a.speed <= 30, maincap: a.mvc >= .9, rampcap: a.vc >= .85,
-    left: a.left, short: a.len < 800,
+    left: a.left, short: a.len < 800, street: a.sig >= .85,
   };
   return Object.fromEntries(r.flags.map(f => [f, a.fixed.includes(f) || !still[f] ? 'fixed' : a.managed.includes(f) ? 'managed' : 'open']));
 }
@@ -130,6 +135,7 @@ export function outcome(r, k) { // flag -> open | managed | fixed
 export function geometry(r, k) {
   const out = { ribbons: [], posts: [], replaces: false };
   if (!k || k === 'keep') return out;
+  if (r.reported) { out.ribbons = r.fixes[k].ribbons; return out; }
   const rw = r.lanes * LANE + 2, side = r.left ? -1 : 1, half = (r.mlanes || 3) * LANE / 2 + 2;
   const up = r.up ? r.up.slice().reverse() : null; // now in the direction of travel
   const upM = m => { const L = lengthOf(up), q = resample(up, 10); return q.slice(Math.max(0, q.length - 1 - Math.round(Math.min(m, L) / 10))); };
