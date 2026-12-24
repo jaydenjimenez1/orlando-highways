@@ -99,6 +99,20 @@ def follow(n, route, table, limit):
         if not nxt: return
         m, i = nxt[0]; d += dist(P[n], P[m]); n = m; seen.add(n); yield n, d, i
 
+def real_onramp(m, route):
+    """False if every link merging at m is a bypass (such as old toll-plaza lanes) that left this same highway."""
+    for a, i in in_[m]:
+        if not ways[i]['link']: continue
+        seen, d, prev = {m}, dist(P[m], P[a]), a
+        while d < 3000:
+            if a in STREET: return True
+            if any(ways[k]['route'] == route for _, k in in_[a]): break
+            nx = [x for x, _ in in_[a] if x not in seen]
+            if not nx: return True
+            seen.add(a); d += dist(P[a], P[nx[0]]); a = nx[0]
+        else: return True
+    return False
+
 def heading(a, b): return math.atan2(b[1] - a[1], b[0] - a[0])
 def turn(h1, h2): return (h2 - h1 + math.pi) % (2 * math.pi) - math.pi
 def ahead(n, first, reach=60):
@@ -110,9 +124,32 @@ def ahead(n, first, reach=60):
         last = m; k = nx[0][0]; d += dist(P[m], P[k]); m = k
     return P[m]
 
+# Ordinary streets: a ramp ends where it meets one, even if a link carries on past the signal.
+STREET = {n for w in minor if not w['tags']['highway'].endswith('_link') for n in w['nodes']}
+STREET |= {n for w in ways if w['tags']['highway'] == 'trunk' for n in w['nodes']}
+UTURN_M = 30        # a near-reversal tighter than this is a street-level turn, not a ramp curve
+
+def turned(q, i, k):
+    """Total change of heading (radians) within k steps either side of point i."""
+    a = q[max(0, i - k):i + k + 1]; h = [heading(u, v) for u, v in zip(a, a[1:])]
+    return sum(turn(u, v) for u, v in zip(h, h[1:]))
+def cut_at_terminal(path):
+    """Drop everything after a U-turn or sharp corner at the street end of a ramp."""
+    d = 0
+    for i in range(1, len(path)):
+        d += dist(P[path[i-1]], P[path[i]])
+        if d < 80 or i + 1 >= len(path): continue
+        j, back = i, 0
+        while j > 0 and back < UTURN_M: back += dist(P[path[j-1]], P[path[j]]); j -= 1
+        k, fwd = i, 0
+        while k < len(path) - 1 and fwd < UTURN_M: fwd += dist(P[path[k]], P[path[k+1]]); k += 1
+        if abs(turn(heading(P[path[j]], P[path[i]]), heading(P[path[i]], P[path[k]]))) > math.radians(75): return path[:i+1]
+    return path
+
 def ramp_path(n, first):
     path, (m, i) = [n], first; path.append(m); d = dist(P[n], P[m]); seen = {n, m}; used = [i]
     while d < 1800:
+        if m in STREET: break
         nx = [(k, j) for k, j in out_[m] if k not in seen]
         links = [e for e in nx if ways[e[1]]['link']]
         if not links or len(nx) > len(links): break       # reached a street or merged
@@ -121,7 +158,8 @@ def ramp_path(n, first):
         same = [e for e in links if e[1] == used[-1]]
         k, j = (same or sorted(links, key=lambda e: abs(turn(h, heading(P[m], P[e[0]])))))[0]
         d += dist(P[m], P[k]); path.append(k); seen.add(k); m = k; used.append(j)
-    return path, used, d
+    path = cut_at_terminal(path)
+    return path, used, sum(dist(P[a], P[b]) for a, b in zip(path, path[1:]))
 
 def resample(pts, step):
     o, need = [pts[0]], step
@@ -140,6 +178,7 @@ def min_radius(pts):
     for i in range(3, len(q) - 3):
         a, b, c = q[i-3], q[i], q[i+3]
         s = abs((b[0]-a[0])*(c[1]-a[1]) - (c[0]-a[0])*(b[1]-a[1])) / 2
+        if abs(turned(q, i, 6)) < math.radians(25): s = 0        # a kink in the tracing, not a curve
         rs.append(dist(a, b) * dist(b, c) * dist(a, c) / (4 * s) if s > 1e-6 else 1e6)
     if len(rs) < 3: return None
     return min(sorted(rs[i:i+3])[1] for i in range(len(rs) - 2))
@@ -266,7 +305,7 @@ for j, b, r in J:
             up, gap = [n], None
             for m, d, i in follow(n, r, in_, 1500):
                 up.append(m)
-                if gap is None and any(ways[i2]['link'] for _, i2 in in_[m]): gap = d
+                if gap is None and any(ways[i2]['link'] for _, i2 in in_[m]) and real_onramp(m, r): gap = d
             if gap: e['gap'] = round(gap * FT)
             dn = [m for m, d, i in follow(n, r, out_, 500)]
             f3 = lambda k: [round(P[k][0], 1), round(P[k][1], 1), round(z[k], 1)]
