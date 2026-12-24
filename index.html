@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orlando Highway Redesign Study</title>
+<meta name="description" content="A concept study of Orlando's highways: 119 exits screened with public traffic and road data, with a proposed fix for each ramp in 2D and 3D.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orlando Highway Redesign Study">
+<meta property="og:description" content="119 exits screened with public traffic and road data, with a proposed fix for each ramp in 2D and 3D.">
+<meta property="og:image" content="https://jaydenjimenez1.github.io/orlando-highways/preview.jpg">
+<meta property="og:url" content="https://jaydenjimenez1.github.io/orlando-highways/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 30 16 16 30 2 16Z' fill='%23f2a900' stroke='%2314211b' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <h1>Orlando Highway Redesign Study</h1>
+  <p id="byline"></p>
+  <nav><a href="#method">Method and limits</a></nav>
+</header>
+<main>
+  <section class="app" aria-label="Highway explorer">
+    <aside class="rail">
+      <div class="rail-head"><h2>Highways</h2><button id="all" class="link" hidden>Show all</button></div>
+      <ul id="list"></ul>
+      <div id="work" hidden>
+        <p><b id="count"></b></p><progress id="bar" max="1" value="0"></progress>
+        <button id="nextq" class="primary">Next undecided problem</button>
+        <button id="export">Download decisions.json</button>
+        <p id="saved" class="small" role="status"></p>
+      </div>
+    </aside>
+    <div class="stage">
+      <canvas id="map" aria-label="2D map of Orlando highways. Use the highway list to pick an exit by keyboard."></canvas>
+      <canvas id="three" hidden aria-label="3D view of the selected interchange"></canvas>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="View"><button data-view="2d" aria-pressed="true">2D plan</button><button data-view="3d" aria-pressed="false">3D</button></div>
+        <div class="seg" role="group" aria-label="Map colors" id="modes"><button data-mode="exits" aria-pressed="true">Exits</button><button data-mode="traffic" aria-pressed="false">Traffic</button></div>
+        <div class="seg" role="group" aria-label="Camera" id="cams" hidden><button data-cam="tilt">Angle</button><button data-cam="top">Above</button><button data-cam="ramp">Ramp</button></div>
+      </div>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit" aria-label="Show the whole network">⤢</button></div>
+      <div id="legend" class="legend"></div>
+      <div id="tip" class="tip" hidden></div>
+      <p class="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Counts: FDOT 2025</p>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </section>
+
+  <section class="doc" id="method">
+    <h2>How the exits were screened</h2>
+    <p>Every numbered off-ramp in the study area gets the same checks, using public data only. A yellow diamond means at least one check failed. It marks a place worth studying, and is not a finding that the ramp is unsafe.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Check</th><th>Flagged when</th><th>Based on</th></tr></thead>
+      <tbody>
+        <tr><td>Short weave</td><td>Last on-ramp is under 1,600 ft upstream</td><td>AASHTO spacing guidance for service interchanges</td></tr>
+        <tr><td>Tight curve</td><td>Tightest radius suits 30 mph or less</td><td>AASHTO minimum radii at 6% superelevation</td></tr>
+        <tr><td>Highway near capacity</td><td>Peak hour at 90% or more</td><td>2,300 cars per hour per lane</td></tr>
+        <tr><td>Ramp near capacity</td><td>Peak hour at 85% or more</td><td>2,000 cars per hour per lane</td></tr>
+        <tr><td>Short ramp</td><td>Under 800 ft</td><td>Study assumption</td></tr>
+        <tr><td>Left-hand exit</td><td>Ramp leaves from the left</td><td>Driver expectancy</td></tr>
+      </tbody>
+    </table></div>
+    <p>Peak-hour traffic comes from FDOT's 2025 daily counts, using FDOT's own peak-hour, direction and truck factors, a peak-hour factor of 0.95, and each truck counted as two cars.</p>
+    <h2>What this study can't tell you</h2>
+    <ul>
+      <li><b>It is a concept study.</b> It has not been reviewed or sealed by a licensed engineer and must not be used for design or construction.</li>
+      <li><b>Heights are modeled.</b> Bridge decks are set at 7 m per level with 5% approaches. Survey elevations were not used.</li>
+      <li><b>Road shapes are traced, not surveyed.</b> Radii and distances come from OpenStreetMap centerlines and can be off, most of all where construction is under way.</li>
+      <li><b>Capacity is a rough planning check.</b> Lane counts and traffic counts come from different sources. A result over 100% often means the two cover different lanes, such as express lanes or a ramp that has already split off.</li>
+      <li><b>Crashes, cost, right of way, drainage and signals are not included.</b> Each would be needed before choosing a real alternative.</li>
+    </ul>
+    <h2>Sources</h2>
+    <ul>
+      <li>Road geometry and lakes: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the ODbL, downloaded December 24, 2026.</li>
+      <li>Traffic counts: <a href="https://gis-fdot.opendata.arcgis.com/">FDOT Transportation Data and Analytics</a>, 2025 annual average daily traffic.</li>
+      <li>Current projects: FDOT, CFX, WFTV and FOX 35, linked on each exit.</li>
+      <li>Built with <a href="https://threejs.org/">three.js</a> and the Overpass typeface. Developed with help from Claude, an AI assistant.</li>
+    </ul>
+    <p class="small">Not affiliated with FDOT, the Central Florida Expressway Authority or Florida's Turnpike Enterprise.</p>
+  </section>
+</main>
+<noscript>This study needs JavaScript to draw the maps.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
