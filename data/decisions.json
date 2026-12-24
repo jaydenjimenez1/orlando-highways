@@ -1,1 +1,9 @@
-{"highways":{},"ramps":{}}
+{
+ "highways": {},
+ "ramps": {
+  "417-14-r": {
+   "fix": "dualleft",
+   "why": "The on-ramp already has two lanes, but only one left-turn lane feeds it. Adding the second lane uses capacity that is already there. It brings the signal from about 100% of its limit to about 79% at peak, without a new ramp or bridge.\n\nStill to check: whether the extra lane fits under the SR 417 bridge beside the sidewalk, and an actual turning count. If traffic grows 20%, the signal reaches about 95%, so widening Landstar or a loop ramp may be needed later."
+  }
+ }
+}

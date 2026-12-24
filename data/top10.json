@@ -1,0 +1,42 @@
+[
+ {
+  "ramp": "408-12-a",
+  "why": "The on-ramp and the exit are only 483 ft apart, on the busiest stretch of SR 408."
+ },
+ {
+  "ramp": "408-11-a",
+  "why": "Drivers get on and off within 991 ft, just east of downtown."
+ },
+ {
+  "ramp": "408-12-b",
+  "why": "Westbound drivers have 914 ft to cross paths."
+ },
+ {
+  "ramp": "TPK-244-a",
+  "why": "Two southbound lanes carry more traffic than they are rated for, and the ramp is nearly full too."
+ },
+ {
+  "ramp": "I-4-64-a",
+  "why": "Traffic from SR 417 joins 676 ft before the US 192 exit for Disney and Kissimmee."
+ },
+ {
+  "ramp": "408-11-c",
+  "why": "Westbound on-ramp and exit are 1,080 ft apart."
+ },
+ {
+  "ramp": "I-4-82-a",
+  "why": "A downtown on-ramp joins 903 ft before the exit to SR 408."
+ },
+ {
+  "ramp": "I-4-62-a",
+  "why": "The I-4 stretch near Disney runs past its estimated capacity at peak."
+ },
+ {
+  "ramp": "408-10-a",
+  "why": "A 25 mph loop onto I-4, with an on-ramp 1,304 ft before it."
+ },
+ {
+  "ramp": "408-9-b",
+  "why": "Traffic from I-4 joins 953 ft before the Orange Blossom Trail exit."
+ }
+]
