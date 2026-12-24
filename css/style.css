@@ -93,3 +93,11 @@ textarea{width:100%;min-height:92px;border:1px solid var(--ink2);border-radius:6
  .seg button{padding:7px 10px 5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.top10{margin:8px 0 0;padding:0;list-style:none;counter-reset:t}
+.top10 li{counter-increment:t;border-bottom:1px solid var(--rule)}
+.top10 button{width:100%;border:0;border-radius:0;background:none;text-align:left;display:flex;gap:10px;align-items:baseline;padding:9px 4px 7px}
+.top10 button:hover{background:var(--page)}
+.top10 button::before{content:counter(t);min-width:20px;font-weight:800;text-align:right}
+.top10 span b{display:block}.top10 span{font-size:15px}
+.top10.plain button::before{content:none}
