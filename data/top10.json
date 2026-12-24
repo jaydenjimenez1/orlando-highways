@@ -38,5 +38,45 @@
  {
   "ramp": "408-9-b",
   "why": "Traffic from I-4 joins 953 ft before the Orange Blossom Trail exit."
+ },
+ {
+  "ramp": "528-2-a",
+  "why": "An on-ramp joins 1,030 ft before the exit, beside a canal and homes."
+ },
+ {
+  "ramp": "I-4-75-b",
+  "why": "I-4 runs past its estimated capacity at peak, beside a row of hotels."
+ },
+ {
+  "ramp": "I-4-81-b",
+  "why": "A two-lane on-ramp joins 1,170 ft before the exit."
+ },
+ {
+  "ramp": "408-13-a",
+  "why": "A short merge on a bridge over a lake."
+ },
+ {
+  "ramp": "408-19-a",
+  "why": "A one-lane ramp carries about 19,500 vehicles a day."
+ },
+ {
+  "ramp": "417-24-b",
+  "why": "An on-ramp joins 699 ft before the exit, but traffic is light."
+ },
+ {
+  "ramp": "I-4-90-h",
+  "why": "A curve that suits about 25 mph, used by 13,000 vehicles a day."
+ },
+ {
+  "ramp": "408-8-c",
+  "why": "An on-ramp joins 1,161 ft before the exit."
+ },
+ {
+  "ramp": "I-4-86-a",
+  "why": "An on-ramp joins 1,306 ft before the exit, beside large buildings."
+ },
+ {
+  "ramp": "408-2-a",
+  "why": "A loop that suits about 25 mph."
  }
 ]

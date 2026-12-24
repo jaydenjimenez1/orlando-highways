@@ -1,5 +1,38 @@
 {
- "highways": {},
+ "highways": {
+  "I-4": {
+   "fix": "managed",
+   "why": "I-4 is busy along most of its length: 12 of the ramps checked sit where the highway is near or over its estimated capacity. Adding ordinary lanes everywhere is not realistic, and they can fill up again. Priced express lanes can be kept moving at peak, and they build on the ones FDOT is already adding near Disney.\n\nThe trade-off is that drivers pay to use them, and construction is long and costly. Tight curves and short merges still need their own fixes."
+  },
+  "408": {
+   "fix": "spacing",
+   "why": "The main problem here is spacing. 11 of 35 ramps have a short merge, most of them around downtown, and many already have an extra lane. Fewer, better-spaced entries and exits, linked by parallel roads, target the cause.\n\nSome drivers would lose their nearest ramp, and land downtown is tight. The ramp signals proposed at Mills and Crystal Lake are a first step that could be in place much sooner."
+  },
+  "TPK": {
+   "fix": "widen",
+   "why": "Around Kissimmee, two lanes each way run at an estimated 117% of capacity at peak. Signs and signals cannot make up for missing lanes. The Turnpike is already widening this stretch to four lanes each way, due by early 2031, and the numbers support that.\n\nBeyond that project, I would look next at the other stretches near capacity, such as around Sand Lake Road."
+  },
+  "528": {
+   "fix": "widen",
+   "why": "Most of SR 528 has room, but the two-lane stretch at exit 19 runs at an estimated 99% of capacity both ways. Going to three lanes there brings it to about 66%. Widening only that stretch puts the money where the need is.\n\nStill to check: bridges, wetlands and how far the third lane should run."
+  },
+  "417": {
+   "fix": "widen",
+   "why": "The southern part was just widened to six lanes. In the north, two-lane stretches are next in line: near exit 41 the highway runs at an estimated 86% of capacity, and a third lane would bring that to about 57%. Acting early is easier than waiting for it to jam.\n\nCFX is already proposing to widen the stretch from SR 408 to the Seminole county line. The signal at Landstar still needs its own fix."
+  },
+  "429": {
+   "fix": "ops",
+   "why": "Nothing on SR 429 is over capacity today. The busiest two-lane stretches, around exits 22 to 26, run at an estimated 83% to 84% at peak. Variable speed limits and faster crash clearance cost far less than new lanes and suit a road that still has some room.\n\nIf traffic there grows by about 10%, widening should be looked at again."
+  },
+  "414": {
+   "fix": "keep",
+   "why": "No ramp failed a check, and the highway runs at an estimated 26% of capacity where counts exist. The money is better spent elsewhere."
+  },
+  "516": {
+   "fix": "keep",
+   "why": "SR 516 has no traffic counts in the 2025 data, and its geometry passed the checks. It should be reviewed again once counts are available."
+  }
+ },
  "ramps": {
   "417-14-r": {
    "fix": "dualleft",
@@ -18,8 +51,8 @@
    "why": "This whole weave sits on a bridge over a lake, and an extra lane is already there. Widening or a new ramp bridge would mean building over water. A ramp signal is the practical first step.\n\nStill to check: queue space on the on-ramp, and how it fits with the westbound lane CFX is designing next to it."
   },
   "TPK-244-a": {
-   "fix": "lane",
-   "why": "Two lanes run at an estimated 117% of capacity at peak. A third lane brings that to about 78%. It also matches the direction of the Turnpike's own widening just south of here.\n\nThis does not fix the exit ramp, which stays at about 87%. A second ramp lane would be the next step."
+   "fix": "widen",
+   "why": "The Turnpike is already being widened here from two to four lanes each way, so the highway itself has a solution on the way. The exit ramp runs at an estimated 87% of capacity at peak. A second ramp lane brings that to about 43%.\n\nStill to check: whether the current project already changes this ramp."
   },
   "I-4-64-a": {
    "fix": "cd",
@@ -38,12 +71,52 @@
    "why": "I-4 runs at an estimated 114% of capacity here at peak. One more lane brings it to about 91%, which is much better but still tight. That shows why one lane is not a full answer, and why FDOT plans two express lanes each way.\n\nStill to check: the lane count and traffic split, since this area is being rebuilt."
   },
   "408-10-a": {
-   "fix": "warn",
-   "why": "The loop's tightest curve suits only about 25 mph. A smoother curve between the same two ends still suits less than 35 mph, so rebuilding it gains little. High-friction pavement and speed-activated signs target the real risk: drivers arriving too fast.\n\nThe 1,304 ft merge before it stays as it is. CFX is already realigning ramps nearby."
+   "fix": "keep",
+   "why": "The loop's tightest curve suits only about 25 mph. FDOT finished a safety project here in summer 2026, with high-friction pavement, speed feedback signs and better curve markers. That is the fix I would have chosen.\n\nThe next step is to compare crash records before and after, then decide whether more is needed."
   },
   "408-9-b": {
    "fix": "keep",
    "why": "The merge is short, but the numbers do not support a big project. Only about 2,400 vehicles a day use this exit, and the highway runs at about 48% of capacity at peak. CFX is already rebuilding ramps nearby through about early 2029.\n\nI would measure it again when that work is finished."
+  },
+  "528-2-a": {
+   "fix": "meter",
+   "why": "The on-ramp joins 1,030 ft before the exit and an extra lane already links them. A canal and homes sit to the south, so a bridge or parallel road would be hard to fit. The highway is only about 53% full at peak, which suits a low-cost ramp signal.\n\nStill to check: queue space on the on-ramp."
+  },
+  "I-4-75-b": {
+   "fix": "lane",
+   "why": "I-4 runs at an estimated 104% of capacity here at peak. One more lane brings that to about 83%. It could be built as an express lane, which would match the plan for I-4 as a whole.\n\nHotels sit right beside the highway, so land and cost are the main hurdles."
+  },
+  "I-4-81-b": {
+   "fix": "meter",
+   "why": "A two-lane on-ramp joins 1,170 ft before the exit, and an extra lane is already there. Homes and a street sit alongside, so a ramp signal is the option that takes no land.\n\nStill to check: queue space, since a two-lane ramp can bring in a lot of traffic at once."
+  },
+  "408-13-a": {
+   "fix": "meter",
+   "why": "This merge sits on a bridge over a lake, and an extra lane already links the on-ramp and exit. A ramp signal avoids building over water. It could work together with the one proposed at Crystal Lake on the other side of the bridge.\n\nStill to check: queue space on the on-ramp."
+  },
+  "408-19-a": {
+   "fix": "widen",
+   "why": "About 19,500 vehicles a day use a ramp that starts as one lane. It runs at an estimated 85% of capacity at peak. A second lane from the start brings that to about 42%, and the ramp already widens closer to the signal.\n\nStill to check: what looks like wetland beside the ramp, and whether the signal at Dean Road can handle the extra flow."
+  },
+  "417-24-b": {
+   "fix": "keep",
+   "why": "The on-ramp joins only 699 ft before the exit, but the highway is about 39% full at peak and was widened in 2025. Spending more right away is hard to justify.\n\nI would measure it again with current lanes and traffic. If merging is still a problem, there is open land for a collector road."
+  },
+  "I-4-90-h": {
+   "fix": "warn",
+   "why": "The tightest curve suits only about 25 mph, and about 13,000 vehicles a day use the ramp. High-friction pavement and speed-activated signs target drivers arriving too fast. FDOT used the same approach on the SR 408 loop in 2026.\n\nIf crashes continue, a wider curve that suits about 35 mph is the next step."
+  },
+  "408-8-c": {
+   "fix": "meter",
+   "why": "The on-ramp joins 1,161 ft before the exit, with homes close on both sides. A ramp signal is low cost and could be coordinated with the others proposed along SR 408.\n\nStill to check: queue space, and how it fits with the ramps CFX is rebuilding nearby."
+  },
+  "I-4-86-a": {
+   "fix": "keep",
+   "why": "The on-ramp joins 1,306 ft before the exit, one of the milder misses. The extra lane continues past the exit, so entering drivers have more time to merge. Large buildings right beside the highway would make a rebuild costly.\n\nThe money does more good elsewhere."
+  },
+  "408-2-a": {
+   "fix": "warn",
+   "why": "This is a true loop whose tightest curve suits about 25 mph. A smoother curve in the same space gains almost nothing. High-friction pavement and speed-activated signs are a sensible fit for about 5,800 vehicles a day.\n\nStill to check: crash records."
   }
  }
 }

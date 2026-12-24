@@ -117,10 +117,20 @@
  {
   "route": "TPK",
   "exits": [
-   244
+   244,
+   249
   ],
-  "text": "Florida's Turnpike Enterprise is widening the Turnpike just south of here, from Clay Whaley Road to US 192, from two to four lanes each way.",
-  "src": "Florida's Turnpike Enterprise",
-  "url": "https://floridasturnpike.com/turnpike-mainline-sr-91-widening-project-from-clay-whaley-road-to-us-192-w-nolte-road-interchange/"
+  "text": "Florida's Turnpike Enterprise is widening the Turnpike from two to four lanes each way between Partin Settlement Road and Osceola Parkway, including changes to the Osceola Parkway interchange. Completion is expected by early 2031, at about $345 million.",
+  "src": "Florida's Turnpike Enterprise fact sheet",
+  "url": "https://floridasturnpike.com/wp-content/uploads/2026/05/E8U72_-FACTSHEET_-Widening-Partin-Settlement-to-Osceola-Parkway-ADA-and-Contact-Update-RH.pdf"
+ },
+ {
+  "route": "408",
+  "exits": [
+   10
+  ],
+  "text": "FDOT finished a safety project on the loop from eastbound SR 408 to eastbound I-4 in summer 2026, adding high-friction pavement, speed feedback signs and better curve markers.",
+  "src": "FDOT, project 456216-1",
+  "url": "https://www.cflroads.com/project/456216-1"
  }
 ]
